@@ -15,6 +15,7 @@ days = st.sidebar.selectbox('Selecione o período de dias para o histórico:', o
 def coin_ids():
     return get_coin_ids()
 
+
 # Obter IDs das moedas
 df_coins = coin_ids()
 coin_id = st.selectbox("Selecione a moeda:", options=df_coins['id'].values, index=0, key="coin_id")
@@ -43,10 +44,12 @@ tab_info, tab_preco, tab_market_cap, tab_volume, tab_volume_por_hora, tab_dados 
                                                                                   "Volume por Hora", "Dados"])
 
 
-
+@st.cache_resource
+def coin_info():
+    return cripto.info()
 
 with tab_info:
-    st.write(cripto.info()['description']['en'])
+    st.write(coin_info()['description']['en'])
 
 with tab_preco:
     st.pyplot(cripto.plot_historical_price(days=days))
@@ -61,4 +64,4 @@ with tab_volume_por_hora:
     st.pyplot(cripto.plot_volume_by_hour(days=days))
 
 with tab_dados:
-    st.dataframe(cripto.get_historical_data(days=days))
+    st.dataframe(cripto.get_historical_data(days=days), width='stretch')

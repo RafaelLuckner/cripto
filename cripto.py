@@ -73,7 +73,7 @@ class Cripto:
 
             headers = {}
             if self.__api_key:  # se a API key foi fornecida
-                headers["x-cg-demo-api-key"] = self.__api_key 
+                headers["x-api-key"] = self.__api_key 
 
             response = requests.get(url, params=params, headers=headers)
             if response.status_code == 429:
