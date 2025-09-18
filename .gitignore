@@ -1,0 +1,5 @@
+.env
+.python-version
+/.streamlit
+test.ipynb
+*__pycache__*
