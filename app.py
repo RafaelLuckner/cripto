@@ -45,11 +45,11 @@ tab_info, tab_preco, tab_market_cap, tab_volume, tab_volume_por_hora, tab_dados 
 
 
 @st.cache_resource
-def coin_info():
+def coin_info(coin_id):
     return cripto.info()
 
 with tab_info:
-    st.write(coin_info()['description']['en'])
+    st.write(coin_info(coin_id)['description']['en'])
 
 with tab_preco:
     st.pyplot(cripto.plot_historical_price(days=days))
@@ -64,4 +64,4 @@ with tab_volume_por_hora:
     st.pyplot(cripto.plot_volume_by_hour(days=days))
 
 with tab_dados:
-    st.dataframe(cripto.get_historical_data(days=days), width='stretch')
+    st.dataframe(cripto.get_historical_data(days=days))
