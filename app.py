@@ -3,8 +3,12 @@ from cripto import Cripto, get_coin_ids
 
 st.set_page_config(page_title="Cripto Dashboard")
 
+try:
+    API_KEY = st.secrets["API_KEY"] 
 
-API_KEY = st.secrets["API_KEY"] 
+except KeyError:
+    API_KEY = None
+    
 st.title("Cripto Dashboard")
 
 days = st.sidebar.selectbox('Selecione o período de dias para o histórico:', options=[7, 14, 30, 60, 90], index=0, key="days")
