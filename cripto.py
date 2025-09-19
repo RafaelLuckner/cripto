@@ -117,11 +117,11 @@ class Cripto:
         df = self.get_historical_data(days=self.days)
         kpis = {
             "Preço Atual": df.iloc[-1]['price'],
-            "Preço Máximo (últimos 7 dias)": df['price'][-2016:].max(),
-            "Preço Mínimo (últimos 7 dias)": df['price'][-2016:].min(),
+            "Preço Máximo (últimos 7 dias)": df['price'][-168:].max(),
+            "Preço Mínimo (últimos 7 dias)": df['price'][-168:].min(),
             "Market Cap Atual": round(df.iloc[-1]['market_cap']),
             "Volume Atual": round(df.iloc[-1]['total_volume']),
-            "Volume Médio por Hora (últimos 7 dias)": round(df['total_volume'][-2016:].mean())
+            "Volume Médio por Hora (últimos 7 dias)": round(df['total_volume'][-168:].mean())
         }
         return kpis
 
