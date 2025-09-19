@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import streamlit
 
 # Função utilitária para pegar IDs das moedas
-def get_coin_ids():
+def get_coin_ids(api_key=None):
     """
     Busca a lista de IDs de criptomoedas na API CoinGecko.
     Retorna:
@@ -16,7 +16,12 @@ def get_coin_ids():
     """
 
     url = "https://api.coingecko.com/api/v3/coins/list"
-    response = requests.get(url)
+
+    if api_key:
+        headers = {"x-api-key": api_key}
+        response = requests.get(url, headers=headers)
+    else:
+        response = requests.get(url)
     if response.status_code == 429:
         raise Exception("Limite da API atingido. Tente novamente mais tarde.")
 
@@ -40,7 +45,6 @@ class Cripto:
         self.coin_id = coin_id
         self.__api_key = api_key
         self.base_url = "https://api.coingecko.com/api/v3"
-
         self.days = 14  # Padrão de dias para histórico
         self.data = self.get_historical_data(days=7)
         self.kpis_data = self.kpis()
@@ -108,7 +112,7 @@ class Cripto:
                 - "Preço Mínimo (últimos 7 dias)": Menor preço registrado nos últimos 7 dias.
                 - "Market Cap Atual": Valor de mercado mais recente da moeda (arredondado).
                 - "Volume Atual": Volume de negociação mais recente (arredondado).
-                - "Volume Médio (últimos 7 dias)": Média do volume de negociação nos últimos 7 dias (arredondado).
+                - "Volume Médio (últimos 7 dias)": Média do volume de negociação por hora nos últimos 7 dias (arredondado).
         """
         df = self.get_historical_data(days=self.days)
         kpis = {
@@ -117,7 +121,7 @@ class Cripto:
             "Preço Mínimo (últimos 7 dias)": df['price'][-2016:].min(),
             "Market Cap Atual": round(df.iloc[-1]['market_cap']),
             "Volume Atual": round(df.iloc[-1]['total_volume']),
-            "Volume Médio (últimos 7 dias)": round(df['total_volume'][-2016:].mean())
+            "Volume Médio por Hora (últimos 7 dias)": round(df['total_volume'][-2016:].mean())
         }
         return kpis
 
